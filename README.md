@@ -1,38 +1,43 @@
 # TIBCO AI Log Assistant (Read-Only)
 
-مساعد ذكي لتحليل لوجات **TIBCO BW5 / EMS / Hawk / Linux** بنمط **Read-Only بالكامل**؛ يعتمد على **Python** و**Streamlit** و**Google Gemini API** (عبر Function Calling) لتشغيل أدوات بحث محددة (`get_last_logs`، `search_logs`، `get_logs_by_date`، `get_incident_window`، `search_runbooks`) فوق ملفات اللوج ووثائق `data/runbooks/` المحلية دون أي صلاحيات تعديل أو تنفيذ أوامر على السيرفرات.
+This is an AI assistant for analyzing **TIBCO BW5 / EMS / Hawk / Linux** logs in a **fully read-only mode**. It uses **Python**, **Streamlit**, and the **Google Gemini API** (through Function Calling) to run specific search tools (`get_last_logs`, `search_logs`, `get_logs_by_date`, `get_incident_window`, and `search_runbooks`) against local log files and documents in `data/runbooks/`. It cannot modify files or execute commands on servers.
 
-صُمّم النظام ليكون **Company-Agnostic** عبر ملف إعدادات موحد ([config/config.yaml](config/config.yaml)) وقالب توجيهات ([config/prompt_template.yaml](config/prompt_template.yaml))، مع إخفاء تلقائي للبيانات الحساسة (Redaction)، وحارسَين للحماية: **حارس الأوامر التدميرية** (يرفض restart/delete/purge/...) و**حارس بيانات العملاء والأسرار** (يرفض طلبات أرقام الهاتف/MSISDN/كلمات المرور/API keys/بيانات العملاء — بالعربي والإنجليزي)، وإخراج جداول مقارنة مهيكلة عبر JSON Schema لتفادي تقطع الجداول، وآلية **Demo Fallback** تُرجع اللوجات الحقيقية عبر أدوات بايثون عند تعذّر الاتصال بـ Gemini (مثل `429` أو `504`).
+The system is designed to be **company-agnostic** through one shared configuration file ([config/config.yaml](config/config.yaml)) and one prompt template ([config/prompt_template.yaml](config/prompt_template.yaml)). It automatically redacts sensitive data, includes two security guards:
+
+- A **destructive-command guard** that rejects actions such as `restart`, `delete`, and `purge`.
+- A **customer-data and secrets guard** that rejects requests for phone numbers, MSISDN values, passwords, API keys, and customer data in both Arabic and English.
+
+The system produces structured comparison tables through JSON Schema to avoid table truncation and provides a **demo fallback** that returns real log records through Python tools when Gemini is unavailable, such as after `429` or `504` responses.
 
 ---
 
-## هيكل المشروع
+## Project Structure
 
 ```text
 tibco_ai_agent_mvp/
-├── streamlit_app.py       # واجهة الويب الرئيسية (Chat + Live Logs + Settings)
-├── run_ui.ps1             # سكربت تشغيل Streamlit على Windows (127.0.0.1:8505)
-├── run_ui.sh              # سكربت تشغيل Streamlit على Linux (127.0.0.1:8505)
-├── requirements.txt       # اعتمادات بايثون المطلوبة بإصدارات مثبتة
-├── .env.example           # نموذج متغيرات البيئة (بدون أسرار حقيقية)
-├── .gitignore             # يستثني .env و.venv/ وlogs/ و__pycache__/ وdata/sources.json
-├── agent/                 # منطق الـ Agent: Gemini loop، الأدوات المسموحة، الـ prompts، والـ audit
-├── app/                   # أداة فحص صحة النظام (python -m app.doctor)
-├── config/                # قراءة config.yaml و.env وقالب prompt_template.yaml
-├── data/                  # sample_logs/ (للقراءة فقط) + runbooks/ + sources.json (يُولّد تلقائياً)
-├── docs/                  # التوثيق الفني وتقارير التسليم (DOCUMENTATION.md)
-├── examples/              # قالب إعدادات ولوجات لشركة جديدة (company_b — انظر examples/README.md)
-├── integrations/          # إدارة مصادر اللوجات وفحص الاتصال السلبي بـ EMS (TCP/TLS)
-├── knowledge_base/        # محرك بحث كلمات مفتاحية في data/runbooks/ (مربوط بالشات عبر search_runbooks)
-├── log_engine/            # محلل اللوجات (parser)، التصنيف (classifier)، الإخفاء (redaction)، والبحث
-└── logs/                  # سجل تدقيق الـ agent نفسه (audit.jsonl) وبيتولد تلقائياً، وهو مش لوجات TIBCO (لوجات TIBCO في data/sample_logs/ أو المسار المحدد في config.yaml)
+├── streamlit_app.py       # Main web interface (Chat + Live Logs + Settings)
+├── run_ui.ps1             # Streamlit launcher for Windows (127.0.0.1:8505)
+├── run_ui.sh              # Streamlit launcher for Linux (127.0.0.1:8505)
+├── requirements.txt       # Required Python dependencies with pinned versions
+├── .env.example           # Environment-variable template (no real secrets)
+├── .gitignore             # Excludes .env, .venv/, logs/, __pycache__/, and data/sources.json
+├── agent/                 # Agent logic: Gemini loop, allowed tools, prompts, and audit
+├── app/                   # System health-check utility (python -m app.doctor)
+├── config/                # config.yaml and .env loading plus prompt_template.yaml
+├── data/                  # sample_logs/ (read-only), runbooks/, and generated sources.json
+├── docs/                  # Technical documentation and delivery reports (DOCUMENTATION.md)
+├── examples/              # Configuration and log templates for a new company (company_b; see examples/README.md)
+├── integrations/          # Log-source management and passive EMS TCP/TLS connectivity checks
+├── knowledge_base/        # Keyword-search engine for data/runbooks/ (connected to chat through search_runbooks)
+├── log_engine/            # Log parser, classifier, redaction, and search logic
+└── logs/                  # The agent's audit.jsonl log; generated automatically and not TIBCO logs (TIBCO logs are in data/sample_logs/ or the path configured in config.yaml)
 ```
 
 ---
 
-## التنصيب والتشغيل (Windows)
+## Installation and Startup (Windows)
 
-1. تأكد من وجود **Python 3.10+** (تم الاختبار على `3.10.4`) وإنشاء البيئة الافتراضية وتثبيت الاعتمادات:
+1. Make sure **Python 3.10+** is available. The system was tested with `3.10.4`. Create a virtual environment and install dependencies:
    ```powershell
    py -3.10 -m venv .venv
    .\.venv\Scripts\Activate.ps1
@@ -40,48 +45,52 @@ tibco_ai_agent_mvp/
    pip install -r requirements.txt
    ```
 
-2. أنشئ ملف `.env` من النموذج وضع مفتاح `GEMINI_API_KEY`:
+2. Create `.env` from the template and set `GEMINI_API_KEY`:
    ```powershell
    Copy-Item .env.example .env
    ```
 
-3. افحص جاهزية النظام:
+3. Check system readiness:
    ```powershell
    .\.venv\Scripts\python.exe -m app.doctor
    ```
 
-4. شغّل واجهة المستخدم عبر السكربت المخصص:
-   - على **Windows**:
+4. Start the interface with the dedicated script:
+   - On **Windows**:
      ```powershell
      .\run_ui.ps1
      ```
-   - على **Linux**:
+   - On **Linux**:
      ```bash
      chmod +x run_ui.sh && ./run_ui.sh
      ```
-   أو مباشرة:
+   Or run it directly:
    ```powershell
    .\.venv\Scripts\python.exe -m streamlit run streamlit_app.py --server.address 127.0.0.1 --server.port 8505
    ```
-   ثم افتح المتصفح على: `http://127.0.0.1:8505`
+
+5. Open the browser at: `http://127.0.0.1:8505`
 
 ---
 
-## ربط شركة جديدة في 5 خطوات عبر `config/config.yaml`
+## Onboarding a New Company in Five Steps
 
-1. افتح [config/config.yaml](config/config.yaml) وعدّل `company_name` و`environment` (مثلاً `PRODUCTION`) و`timezone`.
-2. في `log_sources`، ضع اسم المصدر ومسار مجلد اللوجات (`path`) والامتدادات المدعومة (`extensions` مثل `[".log", ".txt", ".out", ".json"]`).
-3. تأكد من نموذج الذكاء الاصطناعي في قسم `llm.model` (مثلاً `gemini-2.5-flash`) وتأكد أن `GEMINI_API_KEY` مضبوط في `.env`.
-4. إذا كان لديك `data/sources.json` قديم من تجربة سابقة، احذفه أو حدّثه من صفحة **Settings** في الواجهة ليُعاد توليده وفق الإعدادات الجديدة.
-5. شغّل الفحص للتأكد من قراءة المسار ونسبة التحليل:
+Configure the system through `config/config.yaml`:
+
+1. Open [config/config.yaml](config/config.yaml) and update `company_name`, `environment` (for example, `PRODUCTION`), and `timezone`.
+2. Under `log_sources`, set a source name, the log-directory `path`, and supported `extensions`, such as `[".log", ".txt", ".out", ".json"]`.
+3. Confirm the AI model in `llm.model` (for example, `gemini-2.5-flash`) and ensure `GEMINI_API_KEY` is set in `.env`.
+4. If `data/sources.json` exists from a previous setup, delete it or refresh it from the interface's **Settings** page so it is regenerated with the new configuration.
+5. Run the health check to verify that the paths and parsing configuration work:
    ```powershell
    .\.venv\Scripts\python.exe -m app.doctor
    ```
-   *(راجع مثال شركة أخرى جاهز في [examples/company_b/config_company_b.yaml](examples/company_b/config_company_b.yaml))*.
+
+   See a ready-to-use example for another company at [examples/company_b/config_company_b.yaml](examples/company_b/config_company_b.yaml).
 
 ---
 
-## فحص صحة النظام
+## System Health Check
 
 ```powershell
 .\.venv\Scripts\python.exe -m app.doctor
@@ -89,31 +98,31 @@ tibco_ai_agent_mvp/
 
 ---
 
-## أخطاء شائعة وحلولها
+## Common Errors and Solutions
 
-| المشكلة | السبب | الحل |
+| Problem | Cause | Solution |
 |---|---|---|
-| `HTTP 429` / نفاد حصة Gemini | تجاوز حد Free Tier في Google AI Studio | يعيد النظام المحاولة مرتين (`2s`, `4s`) ثم ينتقل تلقائياً لـ **Demo Fallback** ويعرض اللوجات الحقيقية بدون هلوسة. |
-| انقطاع الشبكة أو `HTTP 504` | مهلة `60000ms` أو غياب اتصال الإنترنت | يعمل **Demo Fallback** بنفس الطريقة؛ أو بدّل الموديل في `config/config.yaml`. |
-| `No log records were loaded` | مسار غير موجود في `data/sources.json` أو `config.yaml` | تحقق من المسار في صفحة **Settings** (`Test Connection`) أو شغّل `python -m app.doctor`. |
-| عدم تغير الموديل بعد تعديل `.env` | `effective_model_name()` يقرأ `config.yaml` أولاً | عدّل `llm.model` داخل `config/config.yaml` مباشرة. |
+| `HTTP 429` / Gemini quota exhausted | The Google AI Studio free-tier limit was exceeded | The system retries twice (`2s`, `4s`) and then automatically switches to **Demo Fallback**, showing the real logs without hallucination. |
+| Network interruption or `HTTP 504` | A `60000ms` timeout occurred or internet access is unavailable | **Demo Fallback** operates the same way; alternatively, change the model in `config/config.yaml`. |
+| `No log records were loaded` | The path is missing from `data/sources.json` or `config.yaml` | Check the path on the **Settings** page (`Test Connection`) or run `python -m app.doctor`. |
+| The model does not change after updating `.env` | `effective_model_name()` reads `config.yaml` first | Update `llm.model` directly in `config/config.yaml`. |
 
 ---
 
-## حدود ومشاكل معروفة (من الكود الفعلي)
+## Limitations and Known Issues
 
-- **توليد `data/sources.json`:** يُنشأ تلقائياً في المرة الأولى من `config.yaml` وهو خارج Git؛ وجوده يغلب في تحديد مسارات اللوجات حتى لو عُدّل `config.yaml` لاحقاً.
-- **أولوية `.env` مقابل `config.yaml`:** في `config/__init__.py`، يغلب `.env` على `KNOWLEDGE_DIR` و`LOG_DIR`، بينما يغلب `config.yaml` على اسم الموديل (`effective_model_name()`).
-- **دوال موجودة وغير مستخدمة حالياً:** `classify_error()` في `log_engine/classifier.py` و`get_ems_status()` في `integrations/ems_connector.py` (موجودة للاستخدام المستقبلي).
-- **الاتصال الحي:** لا يوجد اتصال حي بـ EMS/Hawk/BW5 أو مصادقة مستخدمين، والنظام Read-Only بالكامل.
+- **`data/sources.json` generation:** It is generated automatically from `config.yaml` the first time and is excluded from Git. If it exists, it may determine log paths even after `config.yaml` is changed.
+- **`.env` precedence over `config.yaml`:** In `config/__init__.py`, `.env` takes precedence for `KNOWLEDGE_DIR` and `LOG_DIR`, while `config.yaml` takes precedence for the model name through `effective_model_name()`.
+- **Existing but unused functions:** `classify_error()` in `log_engine/classifier.py` and `get_ems_status()` in `integrations/ems_connector.py` exist for future use.
+- **Live connectivity:** The system has no live EMS/Hawk/BW5 connection or user authentication, and it remains fully read-only.
 
 ---
 
-## ملاحظات التسليم
+## Delivery Notes
 
-- **أولوية `data/sources.json`:** ملف `data/sources.json` يغلب على `config/config.yaml` في تحديد مسارات اللوجات؛ احذفه بعد تعديل المسارات في `config.yaml` ليُعاد توليده تلقائياً.
-- **اختبار إخفاء الأرقام (Redaction):** الـ regex الخاص بإخفاء الأرقام (10–15 رقمًا في `log_engine/redaction.py`) قد يولّد false positives (مثل معرّفات المعاملات الطويلة)، ويحتاج اختبارًا على عيّنة لوجات العميل قبل الاعتماد الكامل.
-- **واجهة بدون تسجيل دخول:** واجهة Streamlit تعمل حاليًا بدون مصادقة مستخدمين (Login)، ويُراعى نشرها داخل شبكة داخلية آمنة.
-- **بيئة التشغيل:** التشغيل الحالي مُجهّز ومختبر على **Windows** (`run_ui.ps1`) مع توفير `run_ui.sh` لبيئة Linux بنفس الإعدادات.
+- **`data/sources.json` precedence:** `data/sources.json` takes precedence over `config/config.yaml` when selecting log paths. Delete it after changing paths in `config.yaml` so it can be regenerated automatically.
+- **Number-redaction testing:** The regular expression that redacts 10–15-digit values in `log_engine/redaction.py` may produce false positives, such as for long transaction identifiers. Test it against a customer-log sample before full deployment.
+- **Interface authentication:** The Streamlit interface currently has no login or user authentication. Deploy it only inside a secure internal network.
+- **Runtime environment:** The current setup is configured and tested on **Windows** (`run_ui.ps1`) and includes `run_ui.sh` for Linux with the same configuration.
 
-للتفاصيل المعمارية الكاملة راجع [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md).
+For complete architectural details, see [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md).
