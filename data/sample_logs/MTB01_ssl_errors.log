@@ -1,0 +1,21 @@
+  
+  \2026-11-24 08:00:00.000 INFO server=MTB01 application=PaymentApplication component=SSL Loading SSL configuration from truststore: /opt/tibco/certs/truststore.jks
+2026-11-24 08:00:00.100 WARN server=MTB01 application=PaymentApplication component=SSL Certificate expiry warning: api.payment-gateway.external expires in 7 days (2026-12-01)
+2026-11-24 08:00:00.200 WARN server=MTB01 application=PaymentApplication component=SSL Certificate expiry warning: internal-ca.company.local expires in 7 days (2026-12-01)
+2026-11-24 08:30:00.000 WARN server=MTB01 application=PaymentApplication component=SSL REPEATED: Certificate expiry warning — api.payment-gateway.external expires in 6 days
+2026-11-24 09:00:00.000 ERROR server=MTB01 application=PaymentApplication component=SSL javax.net.ssl.SSLHandshakeException: PKIX path building failed
+	at sun.security.ssl.Alerts.getSSLException(Alerts.java:192)
+	at sun.security.ssl.SSLSocketImpl.fatal(SSLSocketImpl.java:1964)
+	at sun.security.ssl.Handshaker.fatalSE(Handshaker.java:328)
+	Caused by: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
+	at sun.security.provider.certpath.SunCertPathBuilder.build(SunCertPathBuilder.java:141)
+2026-11-24 09:00:00.500 ERROR server=MTB01 application=PaymentApplication component=SSL Certificate validation failed for api.payment-gateway.external — SSL certificate expired or not in truststore
+2026-11-24 09:00:01.000 ERROR server=MTB01 application=PaymentApplication engine=PaymentEngine component=BW5 com.tibco.pe.core.EngineException: HTTPS connection failed — SSL handshake error
+	at com.tibco.plugin.http.HTTPRequestActivity.sendRequest(HTTPRequestActivity.java:456)
+2026-11-24 09:00:01.500 ERROR server=MTB01 application=PaymentApplication component=SSL javax.net.ssl.SSLHandshakeException: Received fatal alert: certificate_expired
+	at sun.security.ssl.Alerts.getSSLException(Alerts.java:192)
+	at sun.security.ssl.SSLSocketImpl.fatal(SSLSocketImpl.java:1964)
+2026-11-24 09:00:02.000 ERROR server=MTB01 application=PaymentApplication component=HTTP HTTP POST https://api.payment-gateway.external/v2/process failed — SSL handshake error
+2026-11-24 09:00:02.500 WARN server=MTB01 application=PaymentApplication component=SSL No fallback configured — SSL connection mandatory
+2026-11-24 09:30:00.000 ERROR server=MTB01 application=PaymentApplication component=SSL javax.net.ssl.SSLHandshakeException: PKIX path building failed — same error persisting after 30 minutes
+2026-11-24 09:30:01.000 WARN server=MTB01 component=HAWK TIBCO Hawk alert: PaymentApplication SSL certificate failure — payment gateway unreachable

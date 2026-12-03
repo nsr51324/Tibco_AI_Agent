@@ -1,0 +1,18 @@
+2026-11-20 09:45:00.000 INFO server=MTB01 application=PaymentApplication engine=PaymentEngine component=BW5 Engine running normally — heap usage: 65%
+2026-11-20 09:45:30.000 WARN server=MTB01 application=PaymentApplication engine=PaymentEngine component=JVM High memory usage detected: heap 82% — GC overhead increasing
+2026-11-20 09:46:00.000 WARN server=MTB01 application=PaymentApplication engine=PaymentEngine component=JVM GC pause: 4.2 seconds — application threads suspended
+2026-11-20 09:46:30.000 WARN server=MTB01 application=PaymentApplication engine=PaymentEngine component=JVM GC pause: 6.8 seconds — heap exhaustion approaching (90%)
+2026-11-20 09:47:00.000 WARN server=MTB01 application=PaymentApplication engine=PaymentEngine component=JVM Heap usage 95% — triggering emergency full GC
+2026-11-20 09:47:15.123 ERROR server=MTB01 application=PaymentApplication engine=PaymentEngine component=BW5 java.lang.OutOfMemoryError: Java heap space
+	at java.util.Arrays.copyOf(Arrays.java:3210)
+	at java.util.ArrayList.grow(ArrayList.java:265)
+	at com.tibco.pe.core.Engine.allocateBuffer(Engine.java:1456)
+	at com.tibco.pe.core.ProcessInstance.executeActivity(ProcessInstance.java:789)
+	at com.tibco.pe.core.Engine.startProcess(Engine.java:987)
+2026-11-20 09:47:15.500 ERROR server=MTB01 application=PaymentApplication engine=PaymentEngine component=BW5 com.tibco.pe.core.EngineException: Process execution failed — OutOfMemoryError in JVM
+2026-11-20 09:47:16.000 ERROR server=MTB01 application=PaymentApplication component=JVM GC overhead limit exceeded — JVM cannot allocate memory for new objects
+2026-11-20 09:47:20.000 WARN server=MTB01 component=HAWK TIBCO Hawk alert: BW5 engine PaymentEngine not responding to heartbeat
+2026-11-20 09:47:30.000 WARN server=MTB01 component=HAWK TIBCO Hawk JVM heap alert for PaymentEngine — heap: 1536MB/1536MB (100%)
+2026-11-20 09:47:35.000 ERROR server=MTB01 application=PaymentApplication engine=PaymentEngine component=BW5 Engine stopped: unrecoverable JVM state — requires restart with increased heap settings
+2026-11-20 09:47:36.000 ERROR server=MTB01 application=PaymentApplication component=JMS javax.jms.JMSException: Connection reset — engine process terminated
+	at com.tibco.tibjms.TibjmsConnection._handleError(TibjmsConnection.java:678)

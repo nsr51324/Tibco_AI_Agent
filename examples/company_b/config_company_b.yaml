@@ -1,0 +1,28 @@
+company_name: "Company B"
+environment: PRODUCTION
+timezone: Asia/Riyadh
+log_sources:
+  - name: "Company B App Logs"
+    type: file
+    path: "examples/company_b/logs"
+    enabled: true
+    extensions: [".log", ".json"]
+llm:
+  provider: gemini
+  model: gemini-2.5-flash
+  api_key_env: GEMINI_API_KEY
+  timeout_ms: 60000
+  max_output_tokens: 4096
+  max_retries: 2
+  backoff_seconds: [2, 4]
+limits:
+  max_log_results: 100
+  max_tool_rounds: 5
+  demo_fallback_on_error: true
+redaction_rules:
+  - pattern: '\b(?:\+?[0-9]{10,15})\b'
+    replacement: '[MSISDN]'
+    name: phone_number
+classification_map: {}
+runbooks_path: "data/runbooks"
+audit_log_path: "logs/audit.jsonl"

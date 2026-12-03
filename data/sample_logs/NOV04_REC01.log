@@ -1,0 +1,27 @@
+2026-11-04 03:14:49.000 INFO server=REC01 application=EMS component=EMS [EMS Server] Active primary — 24 connections, all queues healthy
+2026-11-04 03:14:49.500 INFO server=REC01 application=RechargeApplication engine=RechargeEngine component=BW5 Normal operation — processing 92 msg/min
+2026-11-04 03:14:52.000 WARN server=REC01 component=LINUX kernel: net_device: eth0: link down — network connectivity lost on primary interface
+2026-11-04 03:14:52.100 ERROR server=REC01 application=EMS component=EMS [EMS Server] Network interface unavailable — 24 client connections will be interrupted
+2026-11-04 03:14:52.200 ERROR server=REC01 application=EMS component=EMS [EMS FT] Primary server lost network connectivity — initiating failover to standby REC01-FT
+2026-11-04 03:14:52.500 INFO server=REC01 application=EMS component=EMS [EMS FT] Fault tolerant failover initiated — standby server REC01-FT taking over as ACTIVE
+2026-11-04 03:14:52.600 ERROR server=REC01 application=EMS component=EMS [EMS Server] 24 client connections forcibly closed: connection reset by peer
+2026-11-04 03:14:52.800 WARN server=REC01 application=RechargeApplication component=JMS JMS connection lost — EMS primary unavailable
+2026-11-04 03:14:52.900 ERROR server=REC01 application=RechargeApplication component=JMS javax.jms.JMSException: Connection reset
+	at com.tibco.tibjms.TibjmsConnection._handleError(TibjmsConnection.java:678)
+	at com.tibco.tibjms.TibjmsConnection.onException(TibjmsConnection.java:712)
+2026-11-04 03:14:53.000 ERROR server=REC01 application=RechargeApplication engine=RechargeEngine component=BW5 com.tibco.pe.core.EngineException: Process execution failed — JMS connection lost
+	at com.tibco.pe.core.Engine.startProcess(Engine.java:987)
+2026-11-04 03:14:55.000 INFO server=REC01 application=EMS component=EMS [EMS FT] Standby server REC01-FT is now ACTIVE — accepting new connections
+2026-11-04 03:14:55.200 INFO server=REC01 application=EMS component=EMS [EMS FT] Queue state replicated — PAYMENT.QUEUE: 23 pending, RECHARGE.QUEUE: 18 pending
+2026-11-04 03:15:00.000 WARN server=REC01 application=EMS component=EMS [EMS Server] Queue PAYMENT.QUEUE depth: 847 messages — messages accumulating during failover window
+2026-11-04 03:15:00.100 WARN server=REC01 application=EMS component=EMS [EMS Server] Queue RECHARGE.QUEUE depth: 523 messages — accumulating
+2026-11-04 03:15:08.000 INFO server=REC01 application=EMS component=EMS [EMS FT] Client MTB01-PaymentEngine reconnected via standby server
+2026-11-04 03:15:10.000 INFO server=REC01 application=EMS component=EMS [EMS FT] Client MTB01-RechargeEngine reconnected via standby server
+2026-11-04 03:15:12.000 INFO server=REC01 application=RechargeApplication component=JMS JMS connection restored via EMS standby (REC01-FT)
+2026-11-04 03:15:12.500 INFO server=REC01 application=RechargeApplication engine=RechargeEngine component=BW5 Resuming message processing via standby EMS
+2026-11-04 03:15:30.000 INFO server=REC01 application=EMS component=EMS [EMS Server] Queue PAYMENT.QUEUE depth: 234 messages — consumers processing backlog
+2026-11-04 03:15:30.100 INFO server=REC01 application=EMS component=EMS [EMS Server] Queue RECHARGE.QUEUE depth: 156 messages — recovering
+2026-11-04 03:17:00.000 INFO server=REC01 application=EMS component=EMS [EMS Server] All queues cleared — normal operation resumed
+2026-11-04 03:17:01.000 INFO server=REC01 application=RechargeApplication engine=RechargeEngine component=BW5 Normal operation restored — 91 msg/min
+2026-11-04 03:18:00.000 INFO server=REC01 application=EMS component=EMS [EMS Server] eth0 link restored — network connectivity recovered
+2026-11-04 03:18:30.000 INFO server=REC01 application=EMS component=EMS [EMS FT] Primary server back online — evaluating failback policy

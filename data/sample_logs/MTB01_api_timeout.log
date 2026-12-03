@@ -1,0 +1,20 @@
+2026-11-22 11:00:00.000 INFO server=MTB01 application=PaymentApplication component=HTTP Starting HTTP payment gateway requests
+2026-11-22 11:00:01.000 INFO server=MTB01 application=PaymentApplication component=HTTP HTTP POST https://api.payment-gateway.external/v2/process — 200 OK (145ms)
+2026-11-22 11:00:02.000 INFO server=MTB01 application=PaymentApplication component=HTTP HTTP POST https://api.payment-gateway.external/v2/process — 200 OK (162ms)
+2026-11-22 11:00:03.000 INFO server=MTB01 application=PaymentApplication component=HTTP HTTP POST https://api.payment-gateway.external/v2/process — 200 OK (158ms)
+2026-11-22 11:02:00.000 WARN server=MTB01 application=PaymentApplication component=HTTP HTTP POST https://api.payment-gateway.external/v2/process — response time 8450ms (threshold: 5000ms)
+2026-11-22 11:02:30.123 ERROR server=MTB01 application=PaymentApplication component=HTTP java.net.SocketTimeoutException: Connect timed out after 30000ms
+	at com.tibco.plugin.http.HTTPRequestActivity.sendRequest(HTTPRequestActivity.java:456)
+	at com.tibco.pe.core.Activity.execute(Activity.java:234)
+	at com.tibco.pe.core.ProcessInstance.executeActivity(ProcessInstance.java:789)
+2026-11-22 11:02:30.500 ERROR server=MTB01 application=PaymentApplication component=HTTP HTTP 504 Gateway Timeout — https://api.payment-gateway.external/v2/process
+2026-11-22 11:02:31.000 WARN server=MTB01 application=PaymentApplication component=HTTP Retrying failed HTTP request (attempt 1 of 3)
+2026-11-22 11:03:00.000 ERROR server=MTB01 application=PaymentApplication component=HTTP java.net.SocketTimeoutException: Read timed out after 30000ms (retry 1)
+2026-11-22 11:03:30.000 ERROR server=MTB01 application=PaymentApplication component=HTTP java.net.SocketTimeoutException: Read timed out after 30000ms (retry 2)
+2026-11-22 11:04:00.000 ERROR server=MTB01 application=PaymentApplication engine=PaymentEngine component=BW5 com.tibco.pe.core.EngineException: HTTP activity failed after 3 retries — payment gateway unreachable
+	at com.tibco.plugin.http.HTTPRequestActivity.sendRequest(HTTPRequestActivity.java:456)
+	at com.tibco.pe.core.Engine.startProcess(Engine.java:987)
+2026-11-22 11:04:01.000 WARN server=MTB01 application=PaymentApplication component=HTTP 15 payment transactions queued — awaiting gateway recovery
+2026-11-22 11:14:00.000 WARN server=MTB01 application=PaymentApplication component=HTTP HTTP POST https://api.payment-gateway.external/v2/process — response time 12300ms (recovering)
+2026-11-22 11:15:00.000 INFO server=MTB01 application=PaymentApplication component=HTTP HTTP POST https://api.payment-gateway.external/v2/process — 200 OK (234ms) — gateway recovered
+2026-11-22 11:15:01.000 INFO server=MTB01 application=PaymentApplication engine=PaymentEngine component=BW5 Resuming queued payment transactions — 15 pending

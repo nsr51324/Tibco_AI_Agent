@@ -1,0 +1,21 @@
+2026-11-23 14:00:00.000 INFO server=REC01 application=EMS component=EMS [EMS Server] Queue RECHARGE.QUEUE depth: 12 messages — normal
+2026-11-23 14:00:00.100 INFO server=REC01 application=EMS component=EMS [EMS Server] Queue PAYMENT.QUEUE depth: 8 messages — normal
+2026-11-23 14:05:00.000 INFO server=REC01 application=EMS component=EMS [EMS Server] Queue RECHARGE.QUEUE depth: 45 messages
+2026-11-23 14:10:00.000 WARN server=REC01 application=EMS component=EMS [EMS Server] Queue RECHARGE.QUEUE depth: 892 messages — alert threshold exceeded (500)
+2026-11-23 14:10:00.500 WARN server=REC01 application=RechargeApplication component=BW5 Message processing rate below normal: 2 msg/sec (normal: 150 msg/sec)
+2026-11-23 14:10:01.000 WARN server=REC01 application=EMS component=EMS [EMS Server] Queue PAYMENT.QUEUE depth: 456 messages — warning threshold
+2026-11-23 14:10:01.500 WARN server=REC01 application=EMS component=EMS [EMS Server] Consumer RECHARGE-CONSUMER-01 message rate dropping — 1 msg/sec
+2026-11-23 14:15:00.000 ERROR server=REC01 application=EMS component=EMS [EMS Server] Queue RECHARGE.QUEUE depth: 2847 messages — critical threshold exceeded (2000)
+2026-11-23 14:15:00.100 WARN server=REC01 application=EMS component=EMS [EMS Server] Consumer RECHARGE-CONSUMER-01 inactive — no acknowledgment for 300 seconds
+2026-11-23 14:15:00.200 WARN server=REC01 application=EMS component=EMS [EMS Server] Consumer RECHARGE-CONSUMER-02 inactive — no acknowledgment for 298 seconds
+2026-11-23 14:15:00.500 ERROR server=REC01 application=RechargeApplication engine=RechargeEngine component=BW5 com.tibco.pe.core.EngineException: Process execution timeout — message processing stalled
+	at com.tibco.pe.core.Engine.waitForCompletion(Engine.java:1123)
+	at com.tibco.pe.core.Engine.startProcess(Engine.java:987)
+2026-11-23 14:15:01.000 WARN server=REC01 application=RechargeApplication component=JMS JMS consumer not receiving messages — session may be overloaded
+2026-11-23 14:20:00.000 ERROR server=REC01 application=EMS component=EMS [EMS Server] Queue RECHARGE.QUEUE depth: 4891 messages — overflow risk
+2026-11-23 14:20:00.500 WARN server=REC01 component=HAWK TIBCO Hawk alert: Queue depth critical on RECHARGE.QUEUE (4891 messages)
+2026-11-23 14:20:01.000 ERROR server=REC01 application=EMS component=EMS [EMS Server] Queue PAYMENT.QUEUE depth: 1230 messages — critical threshold exceeded
+2026-11-23 14:25:00.000 WARN server=REC01 application=EMS component=EMS [EMS Server] Queue RECHARGE.QUEUE depth decreasing — 3200 messages (consumers recovering)
+2026-11-23 14:40:00.000 INFO server=REC01 application=EMS component=EMS [EMS Server] Queue RECHARGE.QUEUE cleared — depth: 8 messages — normal operation resumed
+2026-11-23 14:40:01.000 INFO server=REC01 application=EMS component=EMS [EMS Server] Queue PAYMENT.QUEUE cleared — depth: 3 messages
+2026-11-23 14:40:02.000 INFO server=REC01 application=RechargeApplication engine=RechargeEngine component=BW5 Message processing rate restored — 148 msg/sec

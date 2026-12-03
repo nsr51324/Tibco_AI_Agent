@@ -1,0 +1,15 @@
+2026-11-25 14:29:59.900 INFO server=REC01 application=EMS component=EMS [EMS Server] Connection monitor started — 24 active connections across all queues
+2026-11-25 14:30:00.100 WARN server=REC01 application=EMS component=EMS [EMS FT] Heartbeat from primary server delayed — threshold 3000ms
+2026-11-25 14:30:00.500 WARN server=REC01 application=EMS component=EMS [EMS FT] Heartbeat from primary server missed — evaluating failover
+2026-11-25 14:30:00.950 WARN server=REC01 application=EMS component=EMS EMS connection retry initiated for 3 of 24 active connections
+2026-11-25 14:30:01.800 ERROR server=REC01 application=EMS component=EMS [EMS Server] Connection lost to 3 clients: javax.jms.JMSException: Connection reset by peer
+2026-11-25 14:30:02.000 ERROR server=REC01 application=RechargeApplication component=JMS javax.jms.JMSException: Connection reset
+	at com.tibco.tibjms.TibjmsConnection._handleError(TibjmsConnection.java:678)
+	at com.tibco.tibjms.TibjmsConnection.onException(TibjmsConnection.java:712)
+2026-11-25 14:30:03.000 ERROR server=REC01 application=RechargeApplication component=JMS javax.jms.JMSException: Connection reset
+	at com.tibco.tibjms.TibjmsConnection._handleError(TibjmsConnection.java:678)
+2026-11-25 14:30:04.000 WARN server=REC01 application=EMS component=EMS [EMS Server] Queue RECHARGE.QUEUE depth: 157 messages — above normal
+2026-11-25 14:30:05.100 WARN server=REC01 application=RechargeApplication component=JMS JMS session unavailable — suspending message processing
+2026-11-25 14:31:00.000 INFO server=REC01 application=EMS component=EMS [EMS Server] Connection recovered — all 24 clients reconnected
+2026-11-25 14:31:30.000 INFO server=REC01 application=RechargeApplication component=JMS JMS connection restored, resuming processing
+2026-11-25 14:32:00.000 INFO server=REC01 application=EMS component=EMS [EMS Server] Queue RECHARGE.QUEUE cleared — normal depth restored

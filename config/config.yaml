@@ -1,0 +1,33 @@
+company_name: "Demo Company A"
+environment: DEMO
+timezone: UTC
+log_sources:
+  - name: "Sample Demo Logs"
+    type: file
+    path: "data/sample_logs"
+    enabled: true
+    extensions: [".log", ".txt", ".out"]
+llm:
+  provider: gemini
+  model: gemini-2.5-flash
+  api_key_env: GEMINI_API_KEY
+  timeout_ms: 60000
+  max_output_tokens: 8192
+  thinking_budget: 0
+  max_retries: 2
+  backoff_seconds: [2, 4]
+limits:
+  max_log_results: 100
+  max_tool_rounds: 5
+  demo_fallback_on_error: true
+# NOTE: redaction_rules and classification_map below are schema/documentation placeholders only
+# and are NOT dynamically applied at runtime yet. Active rules live in:
+#   - log_engine/redaction.py (_PATTERNS)
+#   - log_engine/classifier.py (CATEGORY_PATTERNS)
+redaction_rules:
+  - pattern: '\b(?:\+?[0-9]{10,15})\b'
+    replacement: '[MSISDN]'
+    name: phone_number
+classification_map: {}
+runbooks_path: "data/runbooks"
+audit_log_path: "logs/audit.jsonl"

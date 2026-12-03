@@ -1,0 +1,5 @@
+{"timestamp":"2026-11-20T08:01:00","server":"DBSERVER01","severity":"INFO","category":"DATABASE","application":"DatabaseEngine","message":"Query plan cache hit for SELECT * FROM orders WHERE status='PENDING'"}
+{"timestamp":"2026-11-20T08:01:01","server":"DBSERVER01","severity":"WARN","category":"DATABASE","application":"DatabaseEngine","message":"High CPU utilisation detected: 87% on core 0"}
+{"timestamp":"2026-11-20T08:01:04","server":"DBSERVER01","severity":"ERROR","category":"DATABASE","application":"DatabaseEngine","message":"Connection pool limit reached: active=50 max=50 waiting=12","exception":"java.sql.SQLTransientConnectionException"}
+{"timestamp":"2026-11-20T08:01:06","server":"DBSERVER01","severity":"INFO","category":"DATABASE","application":"DatabaseEngine","message":"Connection pool expanded: max=60 active=38"}
+{"timestamp":"2026-11-20T08:05:30","server":"DBSERVER01","severity":"ERROR","category":"NETWORK","application":"DatabaseEngine","message":"Replication heartbeat missed from DBSERVER02 for 30s — failover risk elevated"}

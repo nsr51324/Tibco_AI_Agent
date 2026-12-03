@@ -1,0 +1,21 @@
+2026-11-25 14:28:00.000 INFO server=MTB01 application=PaymentApplication engine=PaymentEngine component=BW5 Engine started successfully, connecting to EMS primary server
+2026-11-25 14:28:01.500 INFO server=MTB01 application=PaymentApplication engine=PaymentEngine component=JMS JMS connection established to EMS primary server
+2026-11-25 14:29:00.000 INFO server=MTB01 application=PaymentApplication engine=PaymentEngine component=BW5 Processing payment transactions — 148 msg/min
+2026-11-25 14:29:58.100 INFO server=MTB01 application=PaymentApplication component=JMS Starting message processing cycle
+2026-11-25 14:30:00.200 WARN server=MTB01 application=PaymentApplication component=JMS JMS connection heartbeat timeout detected — EMS not responding
+2026-11-25 14:30:01.123 ERROR server=MTB01 application=PaymentApplication component=JMS com.tibco.plugin.jms.JMSConnectionException: Connection is closed
+	at com.tibco.tibjms.TibjmsConnection._createSession(TibjmsConnection.java:1200)
+	at com.tibco.plugin.jms.JMSConnection.createSession(JMSConnection.java:220)
+	at com.tibco.pe.core.Activity.execute(Activity.java:450)
+2026-11-25 14:30:01.500 WARN server=MTB01 application=PaymentApplication component=JMS JMS reconnect attempt 1 of 5 failed: Connection refused
+2026-11-25 14:30:02.010 WARN server=MTB01 application=PaymentApplication component=JMS JMS reconnect attempt 2 of 5 failed: Connection refused
+2026-11-25 14:30:10.500 ERROR server=MTB01 application=PaymentApplication engine=PaymentEngine component=BW5 com.tibco.pe.core.EngineException: Process execution failed after JMS activity error
+	at com.tibco.pe.core.Engine.startProcess(Engine.java:987)
+	at com.tibco.pe.core.Engine.run(Engine.java:456)
+2026-11-25 14:30:12.000 ERROR server=MTB01 application=PaymentApplication component=JMS javax.jms.JMSException: Session is closed
+	at com.tibco.tibjms.TibjmsSession.createProducer(TibjmsSession.java:890)
+2026-11-25 14:30:15.000 WARN server=MTB01 application=PaymentApplication component=JMS JMS reconnect attempt 3 of 5 failed
+2026-11-25 14:30:30.000 WARN server=MTB01 application=PaymentApplication component=JMS JMS reconnect attempt 4 of 5 failed
+2026-11-25 14:31:00.000 INFO server=MTB01 application=PaymentApplication component=JMS Reconnection scheduled — waiting for EMS availability
+2026-11-25 14:32:00.000 INFO server=MTB01 application=PaymentApplication component=JMS JMS connection restored successfully to EMS standby
+2026-11-25 14:32:01.000 INFO server=MTB01 application=PaymentApplication engine=PaymentEngine component=BW5 Resuming message processing — 142 msg/min
